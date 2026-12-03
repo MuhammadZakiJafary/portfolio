@@ -1,5 +1,30 @@
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".site-nav");
+const siteHeader = document.querySelector(".site-header");
+const themeButton = document.createElement("button");
+const savedTheme = window.localStorage.getItem("portfolio-theme");
+let currentTheme = savedTheme === "dark" ? "dark" : "light";
+
+function applyTheme(theme) {
+  currentTheme = theme;
+  document.documentElement.dataset.theme = theme;
+  themeButton.textContent = theme === "dark" ? "☀" : "☾";
+  themeButton.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} mode`);
+  themeButton.setAttribute("aria-pressed", String(theme === "dark"));
+}
+
+if (siteHeader) {
+  themeButton.className = "theme-toggle";
+  themeButton.type = "button";
+  themeButton.addEventListener("click", () => {
+    const nextTheme = currentTheme === "dark" ? "light" : "dark";
+    window.localStorage.setItem("portfolio-theme", nextTheme);
+    applyTheme(nextTheme);
+  });
+  siteHeader.append(themeButton);
+}
+
+applyTheme(currentTheme);
 
 if (menuButton && navigation) {
   menuButton.addEventListener("click", () => {
